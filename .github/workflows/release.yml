@@ -93,6 +93,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Version
+        shell: bash
+        run: echo "V=${TAG#v}" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -123,8 +126,7 @@ jobs:
                 appId: "com.santanarko.drasiai", productName: "Drasiai",
                 icon: "icon.png",
                 files: ["main.js", "web/**/*", "icon.png", "package.json"],
-                win: { target: [{ target: "nsis", arch: ["x64"] }, { target: "portable", arch: ["x64"] }] },
-                nsis: { oneClick: false, allowToChangeInstallationDirectory: true, artifactName: "Drasiai-Setup-${version}.exe" },
+                win: { target: [{ target: "dir", arch: ["x64"] }, { target: "portable", arch: ["x64"] }] },
                 portable: { artifactName: "Drasiai-${version}-portable.exe" },
                 mac: { target: [{ target: "dmg", arch: ["x64", "arm64"] }], identity: "-", category: "public.app-category.games" },
                 dmg: { artifactName: "Drasiai-${version}-mac-${arch}.dmg" }
@@ -134,10 +136,36 @@ jobs:
           npx electron-builder --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Make the installer (Nova Setup)
+        if: runner.os == 'Windows'
+        uses: SantaNarko/nova-setup@main
+        with:
+          name: Drasiai
+          version: ${{ env.V }}
+          dir: _desk/dist/win-unpacked
+          exe: Drasiai.exe
+          out: _desk/dist/${{ env.APP_FILE }}-Setup-${{ env.V }}.exe
+          icon: assets/icon.png
+          id: ${{ env.APP_ID }}
+          accent: "#3d8bff"
+          accent2: "#ff4f6d"
+          description: "Online Truth or Dare and Spin the Bottle for friends, with your own questions."
+          description-lt: "Internetinis „Tiesa ar drąsa“ ir „Butelio sukimas“ draugams, su savo klausimais."
+          url: https://github.com/${{ github.repository }}
+          data: "%APPDATA%\\Drasiai"
+      - name: Sign the Windows files (when SignPath is set up)
+        if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: SantaNarko/nova-setup/sign@main
+        with:
+          files: _desk/dist/*.exe
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
       - name: Upload to release
         shell: bash
         run: |
-          files=$(ls _desk/dist/*.exe _desk/dist/*.dmg 2>/dev/null || true)
+          files=$(ls _desk/dist/*.exe _desk/dist/*.dmg 2>/dev/null | grep -v -i "uninstall" || true)
           echo "$files"
           gh release upload "$TAG" $files --clobber
         env:

@@ -80,6 +80,11 @@ go build -o drasiai-server .
 
 The game page is a single file, `index.html`, with no libraries. The server is Go, using only the standard library. The **Build release files** workflow makes the apps and the servers.
 
+
+## Windows installer
+
+The Windows installer is made with [Nova Setup](https://github.com/SantaNarko/nova-setup). It needs no administrator rights, replaces an older Drąsiai installation, and adds Drąsiai to **Settings → Apps** with an uninstaller. If Windows SmartScreen warns you, choose **More info → Run anyway**. See the [code signing policy](CODE_SIGNING.md).
+
 ## License
 
 [MIT](LICENSE) © 2026 Vakaris Jonas Jankauskas
