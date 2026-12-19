@@ -17,7 +17,7 @@ permissions:
 env:
   TAG: ${{ inputs.tag }}
   APP_NAME: "Drasiai"
-  APP_ID: com.santanarko.drasiai
+  APP_ID: com.vakajank.drasiai
   APP_FILE: "Drasiai"
 
 jobs:
@@ -123,7 +123,7 @@ jobs:
               name: "drasiai", productName: "Drasiai", version: v, main: "main.js",
               author: "Vakaris Jonas Jankauskas", description: "Drasiai — online truth or dare",
               build: {
-                appId: "com.santanarko.drasiai", productName: "Drasiai",
+                appId: "com.vakajank.drasiai", productName: "Drasiai",
                 icon: "icon.png",
                 files: ["main.js", "web/**/*", "icon.png", "package.json"],
                 win: { target: [{ target: "dir", arch: ["x64"] }, { target: "portable", arch: ["x64"] }] },
@@ -138,7 +138,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - name: Make the installer (Nova Setup)
         if: runner.os == 'Windows'
-        uses: SantaNarko/nova-setup@main
+        uses: Vakajank-cy/nova-setup@main
         with:
           name: Drasiai
           version: ${{ env.V }}
@@ -155,7 +155,7 @@ jobs:
           data: "%APPDATA%\\Drasiai"
       - name: Sign the Windows files (when SignPath is set up)
         if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
-        uses: SantaNarko/nova-setup/sign@main
+        uses: Vakajank-cy/nova-setup/sign@main
         with:
           files: _desk/dist/*.exe
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}

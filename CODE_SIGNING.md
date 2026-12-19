@@ -8,7 +8,7 @@ When signing is set up, the release files are signed with: free code signing pro
 
 | Role | Who |
 |---|---|
-| Author, reviewer and approver | [Vakaris Jonas Jankauskas (@SantaNarko)](https://github.com/SantaNarko) |
+| Author, reviewer and approver | [Vakaris Jonas Jankauskas (@Vakajank-cy)](https://github.com/Vakajank-cy) |
 
 Every signing request is approved by hand by the approver. All team members use two-factor authentication on GitHub and SignPath.
 

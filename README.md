@@ -39,7 +39,7 @@ Each level also uses the cards of the lower levels. The host has to confirm that
 
 ## Download
 
-Get the newest version from **[Releases](https://github.com/SantaNarko/drasiai/releases/latest)**.
+Get the newest version from **[Releases](https://github.com/Vakajank-cy/drasiai/releases/latest)**.
 
 **Players** need just one of these:
 
@@ -83,7 +83,7 @@ The game page is a single file, `index.html`, with no libraries. The server is G
 
 ## Windows installer
 
-The Windows installer is made with [Nova Setup](https://github.com/SantaNarko/nova-setup). It needs no administrator rights, replaces an older Drąsiai installation, and adds Drąsiai to **Settings → Apps** with an uninstaller. If Windows SmartScreen warns you, choose **More info → Run anyway**. See the [code signing policy](CODE_SIGNING.md).
+The Windows installer is made with [Nova Setup](https://github.com/Vakajank-cy/nova-setup). It needs no administrator rights, replaces an older Drąsiai installation, and adds Drąsiai to **Settings → Apps** with an uninstaller. If Windows SmartScreen warns you, choose **More info → Run anyway**. See the [code signing policy](CODE_SIGNING.md).
 
 ## License
 
